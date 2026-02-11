@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emerging Modes of Business Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.3) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideDown 0.5s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .header-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .welcome-screen {
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .welcome-screen h2 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .quiz-structure {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .quiz-structure h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .structure-item {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 5px solid;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: slideIn 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        .structure-item:nth-child(1) {
+            border-color: #10b981;
+            animation-delay: 0.1s;
+        }
+
+        .structure-item:nth-child(2) {
+            border-color: #f59e0b;
+            animation-delay: 0.2s;
+        }
+
+        .structure-item:nth-child(3) {
+            border-color: #ef4444;
+            animation-delay: 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .structure-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .icon {
+            font-size: 24px;
+        }
+
+        .structure-item span {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .start-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .start-button:hover::before {
+            left: 100%;
+        }
+
+        .start-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.7);
+        }
+
+        .quiz-screen {
+            display: none;
+            padding: 40px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .question-number {
+            color: #667eea;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .difficulty-badge {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+
+        .difficulty-easy {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .difficulty-medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .difficulty-hard {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #667eea);
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        .question {
+            font-size: 1.4em;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e5e7eb;
+            padding: 22px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.15em;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            transition: width 0.3s ease;
+        }
+
+        .option:hover::before {
+            width: 100%;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            transform: translateX(8px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: linear-gradient(90deg, #f0f4ff, #e0e7ff);
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .option.correct {
+            border: 3px solid #10b981;
+            background: linear-gradient(90deg, #10b981 0%, #86efac 100%);
+            color: white;
+            animation: correctPulse 0.6s ease;
+            font-weight: 500;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .option.correct::after {
+            content: '✓';
+            position: absolute;
+            right: 35px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 56px;
+            font-weight: bold;
+            animation: checkBounce 0.5s ease;
+        }
+
+        .option.wrong {
+            border: 3px solid #ec4899;
+            background: linear-gradient(90deg, #ec4899 0%, #f472b6 100%);
+            color: white;
+            animation: wrongShake 0.6s ease;
+            font-weight: 500;
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.4);
+        }
+
+        .option.wrong::after {
+            content: '✗';
+            position: absolute;
+            right: 35px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 56px;
+            font-weight: bold;
+            animation: crossBounce 0.5s ease;
+        }
+
+        @keyframes correctPulse {
+            0% { 
+                transform: scale(1); 
+                opacity: 0.8;
+            }
+            50% { 
+                transform: scale(1.05); 
+                box-shadow: 0 12px 30px rgba(16, 185, 129, 0.6);
+            }
+            100% { 
+                transform: scale(1); 
+                opacity: 1;
+            }
+        }
+
+        @keyframes wrongShake {
+            0%, 100% { 
+                transform: translateX(0); 
+                opacity: 0.8;
+            }
+            15% { transform: translateX(-15px); }
+            30% { transform: translateX(15px); }
+            45% { transform: translateX(-10px); }
+            60% { transform: translateX(10px); }
+            75% { transform: translateX(-5px); }
+            90% { 
+                transform: translateX(0); 
+                opacity: 1;
+            }
+        }
+
+        @keyframes checkBounce {
+            0% {
+                transform: translateY(-50%) scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: translateY(-50%) scale(1.2);
+            }
+            100% {
+                transform: translateY(-50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes crossBounce {
+            0% {
+                transform: translateY(-50%) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                transform: translateY(-50%) scale(1.2) rotate(90deg);
+            }
+            100% {
+                transform: translateY(-50%) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .next-button {
+            display: none;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .next-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .next-button:hover::before {
+            left: 100%;
+        }
+
+        .next-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.7);
+        }
+
+        .next-button.show {
+            display: inline-block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .result-screen {
+            display: none;
+            padding: 60px 40px;
+            text-align: center;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .result-screen h2 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+
+        .score {
+            font-size: 4em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .score-text {
+            font-size: 1.3em;
+            color: #333;
+        }
+
+        .performance {
+            margin: 30px 0;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .perf-item {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .perf-item .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .perf-item.correct-perf .number {
+            color: #10b981;
+        }
+
+        .perf-item.wrong-perf .number {
+            color: #ef4444;
+        }
+
+        .restart-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .restart-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .restart-button:hover::before {
+            left: 100%;
+        }
+
+        .restart-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.7);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .welcome-screen h2 {
+                font-size: 1.8em;
+            }
+
+            .question {
+                font-size: 1.2em;
+            }
+
+            .container {
+                margin: 10px;
+            }
+        }
+        .return-index-btn {
+            display: inline-block;
+            margin-top: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .return-index-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+        }
+
+        .return-index-btn {
+            display: inline-block;
+            margin-top: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .return-index-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-icon">🌐</div>
+            <h1>Emerging Modes of Business Quiz</h1>
+            <p>Test Your Knowledge on E-Business & Outsourcing</p>
+        </div>
+
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+            <h2>Welcome to the Quiz!</h2>
+            
+            <div class="quiz-structure">
+                <h3>Quiz Structure:</h3>
+                <div class="structure-item">
+                    <span class="icon">✅</span>
+                    <span>Questions 1-7: Easy</span>
+                </div>
+                <div class="structure-item">
+                    <span class="icon">⚡</span>
+                    <span>Questions 8-18: Medium</span>
+                </div>
+                <div class="structure-item">
+                    <span class="icon">🔥</span>
+                    <span>Questions 19-30: Hard</span>
+                </div>
+            </div>
+
+            <button class="start-button" onclick="startQuiz()">Start Quiz</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="quiz-screen" id="quizScreen">
+            <div class="quiz-header">
+                <div class="question-number" id="questionNumber">Question 1 of 30</div>
+                <div class="difficulty-badge" id="difficultyBadge">EASY</div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 3.33%"></div>
+            </div>
+
+            <div class="question" id="questionText"></div>
+
+            <div class="options" id="optionsContainer"></div>
+
+            <button class="next-button" id="nextButton" onclick="nextQuestion()">Next Question</button>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="result-screen" id="resultScreen">
+            <h2>🎉 Quiz Completed!</h2>
+            
+            <div class="score-display">
+                <div class="score" id="finalScore">0/30</div>
+                <div class="score-text">Your Score</div>
+            </div>
+
+            <div class="performance">
+                <div class="perf-item correct-perf">
+                    <div class="number" id="correctCount">0</div>
+                    <div>Correct Answers</div>
+                </div>
+                <div class="perf-item wrong-perf">
+                    <div class="number" id="wrongCount">0</div>
+                    <div>Wrong Answers</div>
+                </div>
+            </div>
+
+            <button class="restart-button" onclick="restartQuiz()">Restart Quiz</button>
+            <a href="index.html" class="return-index-btn">🏠 Return to Index</a>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            // Easy Questions (1-7)
+            {
+                question: "E-business stands for:",
+                options: [
+                    "Easy business",
+                    "Electronic business",
+                    "European business",
+                    "Economic business"
+                ],
+                correct: 1,
+                difficulty: "easy"
+            },
+            {
+                question: "E-commerce refers to:",
+                options: [
+                    "All electronic business activities",
+                    "Buying and selling of goods and services over the internet",
+                    "Traditional business only",
+                    "Manufacturing activities"
+                ],
+                correct: 1,
+                difficulty: "easy"
+            },
+            {
+                question: "Which of the following is an example of e-commerce?",
+                options: [
+                    "Shopping in a physical store",
+                    "Buying products on Amazon",
+                    "Visiting a showroom",
+                    "Cash transaction"
+                ],
+                correct: 1,
+                difficulty: "easy"
+            },
+            {
+                question: "Outsourcing means:",
+                options: [
+                    "Doing all work internally",
+                    "Contracting out non-core activities to external agencies",
+                    "Hiring permanent employees",
+                    "Manufacturing products"
+                ],
+                correct: 1,
+                difficulty: "easy"
+            },
+            {
+                question: "Online trading is conducted through:",
+                options: [
+                    "Physical markets",
+                    "Internet",
+                    "Telephone only",
+                    "Post office"
+                ],
+                correct: 1,
+                difficulty: "easy"
+            },
+            {
+                question: "BPO stands for:",
+                options: [
+                    "Business Process Outsourcing",
+                    "Business Product Organization",
+                    "Basic Process Output",
+                    "Business Profit Operation"
+                ],
+                correct: 0,
+                difficulty: "easy"
+            },
+            {
+                question: "Which is a digital payment method?",
+                options: [
+                    "Cash only",
+                    "Barter system",
+                    "Credit/Debit cards and online wallets",
+                    "Promissory notes"
+                ],
+                correct: 2,
+                difficulty: "easy"
+            },
+
+            // Medium Questions (8-18)
+            {
+                question: "What is the scope of e-business?",
+                options: [
+                    "Only buying and selling",
+                    "All business transactions and processes conducted electronically",
+                    "Only manufacturing",
+                    "Only services"
+                ],
+                correct: 1,
+                difficulty: "medium"
+            },
+            {
+                question: "B2B in e-commerce stands for:",
+                options: [
+                    "Business to Buyer",
+                    "Business to Business",
+                    "Buyer to Business",
+                    "Bank to Business"
+                ],
+                correct: 1,
+                difficulty: "medium"
+            },
+            {
+                question: "B2C in e-commerce stands for:",
+                options: [
+                    "Business to Customer",
+                    "Business to Company",
+                    "Buyer to Customer",
+                    "Business to Client"
+                ],
+                correct: 0,
+                difficulty: "medium"
+            },
+            {
+                question: "C2C in e-commerce stands for:",
+                options: [
+                    "Company to Company",
+                    "Consumer to Consumer",
+                    "Customer to Company",
+                    "Client to Client"
+                ],
+                correct: 1,
+                difficulty: "medium"
+            },
+            {
+                question: "Which is an advantage of e-business?",
+                options: [
+                    "Limited market reach",
+                    "Global reach and 24x7 availability",
+                    "High setup costs",
+                    "Requires physical presence"
+                ],
+                correct: 1,
+                difficulty: "medium"
+            },
+            {
+                question: "Online shopping is an example of which type of e-commerce?",
+                options: [
+                    "B2B",
+                    "B2C",
+                    "C2C",
+                    "B2G"
+                ],
+                correct: 1,
+                difficulty: "medium"
+            },
+            {
+                question: "Which is a limitation of e-business?",
+                options: [
+                    "Global reach",
+                    "Lack of personal touch and risk of cyber fraud",
+                    "Cost savings",
+                    "Easy to start"
+                ],
+                correct: 1,
+                difficulty: "medium"
+            },
+            {
+                question: "Payment gateway is used for:",
+                options: [
+                    "Physical cash transactions",
+                    "Processing online payments securely",
+                    "Manufacturing goods",
+                    "Storing products"
+                ],
+                correct: 1,
+                difficulty: "medium"
+            },
+            {
+                question: "What is KPO?",
+                options: [
+                    "Knowledge Process Outsourcing",
+                    "Key Product Organization",
+                    "Known Profit Output",
+                    "Key Performance Outsourcing"
+                ],
+                correct: 0,
+                difficulty: "medium"
+            },
+            {
+                question: "Which sector commonly uses outsourcing?",
+                options: [
+                    "Agriculture only",
+                    "IT, customer service, accounting",
+                    "Only government",
+                    "None"
+                ],
+                correct: 1,
+                difficulty: "medium"
+            },
+            {
+                question: "Digital signature is used for:",
+                options: [
+                    "Physical documents only",
+                    "Ensuring authenticity and security of electronic documents",
+                    "Decoration",
+                    "Manufacturing"
+                ],
+                correct: 1,
+                difficulty: "medium"
+            },
+
+            // Hard Questions (19-30)
+            {
+                question: "What is the difference between e-business and e-commerce?",
+                options: [
+                    "No difference",
+                    "E-business is broader; e-commerce is only buying/selling online",
+                    "E-commerce is broader",
+                    "Both are same as traditional business"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            },
+            {
+                question: "Which is NOT a benefit of outsourcing?",
+                options: [
+                    "Cost reduction",
+                    "Access to specialized skills",
+                    "Complete control over operations",
+                    "Focus on core activities"
+                ],
+                correct: 2,
+                difficulty: "hard"
+            },
+            {
+                question: "Concerns related to e-business include:",
+                options: [
+                    "Global reach",
+                    "Security, privacy and lack of personal interaction",
+                    "Cost savings",
+                    "Easy operations"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            },
+            {
+                question: "EDI stands for:",
+                options: [
+                    "Electronic Data Interchange",
+                    "Easy Data Information",
+                    "Electronic Digital Input",
+                    "Economic Data Integration"
+                ],
+                correct: 0,
+                difficulty: "hard"
+            },
+            {
+                question: "M-commerce refers to:",
+                options: [
+                    "Marketing commerce",
+                    "Mobile commerce - transactions through mobile devices",
+                    "Manufacturing commerce",
+                    "Manual commerce"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            },
+            {
+                question: "What is online trading?",
+                options: [
+                    "Only stock market trading",
+                    "Buying and selling of securities/goods through internet platforms",
+                    "Traditional market trading",
+                    "Barter system"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            },
+            {
+                question: "Which is a risk of outsourcing?",
+                options: [
+                    "Cost reduction",
+                    "Loss of confidential information and control",
+                    "Access to expertise",
+                    "Focus on core business"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            },
+            {
+                question: "E-business resources include:",
+                options: [
+                    "Only physical infrastructure",
+                    "Internet, website, digital payment systems, IT infrastructure",
+                    "Only manpower",
+                    "Only cash"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            },
+            {
+                question: "What makes e-business different from traditional business?",
+                options: [
+                    "No difference",
+                    "Use of electronic medium, global reach, lower costs",
+                    "Same processes",
+                    "Only location"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            },
+            {
+                question: "Supply chain management in e-business involves:",
+                options: [
+                    "Only manufacturing",
+                    "Electronic coordination of procurement, production and distribution",
+                    "Only sales",
+                    "Only advertising"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            },
+            {
+                question: "Which is essential for successful e-business?",
+                options: [
+                    "Physical stores only",
+                    "Reliable internet, secure payment systems, logistics",
+                    "Cash transactions only",
+                    "No technology needed"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            },
+            {
+                question: "Online auctions like eBay are examples of:",
+                options: [
+                    "B2B",
+                    "C2C",
+                    "B2C",
+                    "Traditional commerce"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function startQuiz() {
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'block';
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            answered = false;
+            const question = questions[currentQuestion];
+            
+            // Update question number
+            document.getElementById('questionNumber').textContent = `Question ${currentQuestion + 1} of 30`;
+            
+            // Update difficulty badge
+            const badge = document.getElementById('difficultyBadge');
+            badge.textContent = question.difficulty.toUpperCase();
+            badge.className = 'difficulty-badge difficulty-' + question.difficulty;
+            
+            // Update progress bar
+            const progress = ((currentQuestion + 1) / 30) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            // Update question text
+            document.getElementById('questionText').textContent = question.question;
+            
+            // Load options
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            // Hide next button
+            document.getElementById('nextButton').classList.remove('show');
+        }
+
+        function selectOption(selectedIndex) {
+            if (answered) return;
+            
+            answered = true;
+            const question = questions[currentQuestion];
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach((option, index) => {
+                option.classList.add('disabled');
+                
+                if (index === question.correct) {
+                    option.classList.add('correct');
+                }
+                
+                if (index === selectedIndex && index !== question.correct) {
+                    option.classList.add('wrong');
+                }
+            });
+            
+            if (selectedIndex === question.correct) {
+                score++;
+            }
+            
+            // Show next button
+            document.getElementById('nextButton').classList.add('show');
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultScreen').style.display = 'block';
+            
+            document.getElementById('finalScore').textContent = `${score}/30`;
+            document.getElementById('correctCount').textContent = score;
+            document.getElementById('wrongCount').textContent = 30 - score;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            
+            document.getElementById('resultScreen').style.display = 'none';
+            document.getElementById('welcomeScreen').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

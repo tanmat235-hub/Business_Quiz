@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>International Business Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header-icon {
+            font-size: 1.2em;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .welcome-screen {
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .welcome-screen h2 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+        }
+
+        .quiz-structure {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        .quiz-structure h3 {
+            font-size: 1.5em;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .structure-item {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border-left: 5px solid;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+
+        .structure-item:hover {
+            transform: translateX(5px);
+        }
+
+        .structure-item.easy {
+            border-color: #4ade80;
+            color: #4ade80;
+        }
+
+        .structure-item.medium {
+            border-color: #fbbf24;
+            color: #fbbf24;
+        }
+
+        .structure-item.hard {
+            border-color: #f87171;
+            color: #f87171;
+        }
+
+        .start-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-weight: 600;
+        }
+
+        .start-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .quiz-screen {
+            display: none;
+            padding: 40px;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .question-number {
+            color: #667eea;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .difficulty-badge {
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .difficulty-badge.easy {
+            background: #4ade80;
+            color: white;
+        }
+
+        .difficulty-badge.medium {
+            background: #fbbf24;
+            color: white;
+        }
+
+        .difficulty-badge.hard {
+            background: #f87171;
+            color: white;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+        }
+
+        .question-text {
+            font-size: 1.4em;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e5e7eb;
+            padding: 20px 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1em;
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .option.correct {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            border-color: #16a34a;
+            color: white;
+            animation: correctPulse 0.5s ease;
+            box-shadow: 0 5px 20px rgba(34, 197, 94, 0.4);
+        }
+
+        .option.wrong {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            border-color: #dc2626;
+            color: white;
+            animation: wrongShake 0.5s ease;
+            box-shadow: 0 5px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .icon {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        @keyframes wrongShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .next-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-weight: 600;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .next-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .next-button.show {
+            display: inline-block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-screen {
+            display: none;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .result-screen h2 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+
+        .score {
+            font-size: 4em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .score-details {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .restart-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-weight: 600;
+        }
+
+        .restart-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .welcome-screen h2 {
+                font-size: 1.8em;
+            }
+            
+            .question-text {
+                font-size: 1.2em;
+            }
+        }
+        .return-index-btn {
+            display: inline-block;
+            margin-top: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .return-index-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+        }
+
+        .return-index-btn {
+            display: inline-block;
+            margin-top: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .return-index-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><span class="header-icon">🌍</span> International Business Quiz</h1>
+            <p>Test Your Knowledge on Global Trade</p>
+        </div>
+
+        <div class="welcome-screen" id="welcomeScreen">
+            <h2>Welcome to the Quiz!</h2>
+            <div class="quiz-structure">
+                <h3>Quiz Structure:</h3>
+                <div class="structure-item easy">
+                    <span>✓</span>
+                    <span>Questions 1-7: Easy</span>
+                </div>
+                <div class="structure-item medium">
+                    <span>⚡</span>
+                    <span>Questions 8-17: Medium</span>
+                </div>
+                <div class="structure-item hard">
+                    <span>🔥</span>
+                    <span>Questions 18-30: Hard</span>
+                </div>
+            </div>
+            <button class="start-button" onclick="startQuiz()">Start Quiz</button>
+        </div>
+
+        <div class="quiz-screen" id="quizScreen">
+            <div class="quiz-header">
+                <div class="question-number" id="questionNumber">Question 1 of 30</div>
+                <div class="difficulty-badge" id="difficultyBadge">EASY</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 3.33%"></div>
+            </div>
+            <div class="question-text" id="questionText"></div>
+            <div class="options" id="optionsContainer"></div>
+            <button class="next-button" id="nextButton" onclick="nextQuestion()">Next Question →</button>
+        </div>
+
+        <div class="result-screen" id="resultScreen">
+            <h2>Quiz Completed! 🎉</h2>
+            <div class="score" id="finalScore">0/30</div>
+            <div class="score-details" id="scoreDetails">You got 0 questions correct!</div>
+            <button class="restart-button" onclick="restartQuiz()">Restart Quiz</button>
+            <a href="index.html" class="return-index-btn">🏠 Return to Index</a>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            // EASY (1-7)
+            {
+                question: "International business refers to:",
+                options: [
+                    "Business within a country",
+                    "Business transactions across national boundaries",
+                    "Domestic trade only",
+                    "Small scale business"
+                ],
+                correct: 1,
+                difficulty: "easy"
+            },
+            {
+                question: "Export means:",
+                options: [
+                    "Buying goods from foreign countries",
+                    "Selling goods to foreign countries",
+                    "Domestic sales",
+                    "Production of goods"
+                ],
+                correct: 1,
+                difficulty: "easy"
+            },
+            {
+                question: "Import means:",
+                options: [
+                    "Selling to foreign countries",
+                    "Buying from foreign countries",
+                    "Domestic purchase",
+                    "Manufacturing"
+                ],
+                correct: 1,
+                difficulty: "easy"
+            },
+            {
+                question: "Which is a benefit of international business?",
+                options: [
+                    "Limited market",
+                    "Earning foreign exchange",
+                    "Increased restrictions",
+                    "Reduced competition"
+                ],
+                correct: 1,
+                difficulty: "easy"
+            },
+            {
+                question: "WTO stands for:",
+                options: [
+                    "World Trade Organization",
+                    "World Tourism Organization",
+                    "World Transport Organization",
+                    "World Tax Organization"
+                ],
+                correct: 0,
+                difficulty: "easy"
+            },
+            {
+                question: "Foreign Direct Investment (FDI) involves:",
+                options: [
+                    "Portfolio investment only",
+                    "Investment in physical assets and management",
+                    "Short-term loans",
+                    "Domestic investment"
+                ],
+                correct: 1,
+                difficulty: "easy"
+            },
+            {
+                question: "Balance of Trade refers to:",
+                options: [
+                    "Balance sheet of company",
+                    "Difference between exports and imports",
+                    "Profit and loss",
+                    "Cash balance"
+                ],
+                correct: 1,
+                difficulty: "easy"
+            },
+            // MEDIUM (8-17)
+            {
+                question: "Which is NOT a mode of entry into international business?",
+                options: [
+                    "Exporting",
+                    "Licensing",
+                    "Joint venture",
+                    "Domestic production only"
+                ],
+                correct: 3,
+                difficulty: "medium"
+            },
+            {
+                question: "Letter of Credit is issued by:",
+                options: [
+                    "Exporter",
+                    "Importer's bank",
+                    "Government",
+                    "Insurance company"
+                ],
+                correct: 1,
+                difficulty: "medium"
+            },
+            {
+                question: "Bill of Lading is a:",
+                options: [
+                    "Document of title to goods",
+                    "Payment instrument",
+                    "Insurance policy",
+                    "Tax certificate"
+                ],
+                correct: 0,
+                difficulty: "medium"
+            },
+            {
+                question: "EXIM Bank was established in:",
+                options: [
+                    "1947",
+                    "1982",
+                    "1991",
+                    "2000"
+                ],
+                correct: 1,
+                difficulty: "medium"
+            },
+            {
+                question: "Franchising is a form of:",
+                options: [
+                    "Direct export",
+                    "Licensing agreement",
+                    "Joint venture",
+                    "Wholly owned subsidiary"
+                ],
+                correct: 1,
+                difficulty: "medium"
+            },
+            {
+                question: "Which document is proof of insurance?",
+                options: [
+                    "Bill of Lading",
+                    "Marine Insurance Policy",
+                    "Commercial Invoice",
+                    "Certificate of Origin"
+                ],
+                correct: 1,
+                difficulty: "medium"
+            },
+            {
+                question: "Tariffs are:",
+                options: [
+                    "Import/export taxes",
+                    "Income taxes",
+                    "Sales taxes",
+                    "Property taxes"
+                ],
+                correct: 0,
+                difficulty: "medium"
+            },
+            {
+                question: "MNC stands for:",
+                options: [
+                    "Multi National Corporation",
+                    "Multiple National Company",
+                    "Major National Corporation",
+                    "Modern National Company"
+                ],
+                correct: 0,
+                difficulty: "medium"
+            },
+            {
+                question: "GATT stands for:",
+                options: [
+                    "General Agreement on Tariffs and Trade",
+                    "Global Alliance on Trade and Tariffs",
+                    "Government Agreement on Trade Treaty",
+                    "General Association of Trade and Tariffs"
+                ],
+                correct: 0,
+                difficulty: "medium"
+            },
+            {
+                question: "Free Trade Area means:",
+                options: [
+                    "No restrictions on trade",
+                    "Member countries eliminate tariffs among themselves",
+                    "Complete economic integration",
+                    "No trade allowed"
+                ],
+                correct: 1,
+                difficulty: "medium"
+            },
+            // HARD (18-30)
+            {
+                question: "The headquarters of WTO is located in:",
+                options: [
+                    "New York",
+                    "Geneva",
+                    "London",
+                    "Paris"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            },
+            {
+                question: "Counter trade involves:",
+                options: [
+                    "Cash transactions only",
+                    "Exchange of goods for goods",
+                    "Credit transactions only",
+                    "Domestic trade"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            },
+            {
+                question: "IMF stands for:",
+                options: [
+                    "International Monetary Fund",
+                    "International Money Fund",
+                    "Indian Monetary Fund",
+                    "International Manufacturing Fund"
+                ],
+                correct: 0,
+                difficulty: "hard"
+            },
+            {
+                question: "Dumping means:",
+                options: [
+                    "Selling below cost in foreign markets",
+                    "High quality exports",
+                    "Domestic sales",
+                    "Product disposal"
+                ],
+                correct: 0,
+                difficulty: "hard"
+            },
+            {
+                question: "SEZ stands for:",
+                options: [
+                    "Special Economic Zone",
+                    "State Export Zone",
+                    "Small Enterprise Zone",
+                    "Standard Economic Zone"
+                ],
+                correct: 0,
+                difficulty: "hard"
+            },
+            {
+                question: "IBRD is also known as:",
+                options: [
+                    "IMF",
+                    "World Bank",
+                    "ADB",
+                    "WTO"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            },
+            {
+                question: "Customs duty is levied on:",
+                options: [
+                    "Domestic goods",
+                    "Imported/exported goods",
+                    "Services only",
+                    "Property"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            },
+            {
+                question: "Which is NOT a function of EXIM Bank?",
+                options: [
+                    "Financing exports",
+                    "Providing guarantees",
+                    "Regulating domestic banks",
+                    "Providing information on foreign markets"
+                ],
+                correct: 2,
+                difficulty: "hard"
+            },
+            {
+                question: "Globalization refers to:",
+                options: [
+                    "Local operations",
+                    "Integration of economies worldwide",
+                    "Domestic focus",
+                    "Small business development"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            },
+            {
+                question: "Export Credit Guarantee Corporation provides:",
+                options: [
+                    "Insurance against export risks",
+                    "Import licenses",
+                    "Manufacturing facilities",
+                    "Warehousing"
+                ],
+                correct: 0,
+                difficulty: "hard"
+            },
+            {
+                question: "Which is a trade bloc?",
+                options: [
+                    "ASEAN",
+                    "UNICEF",
+                    "WHO",
+                    "UNESCO"
+                ],
+                correct: 0,
+                difficulty: "hard"
+            },
+            {
+                question: "Contract manufacturing is a form of:",
+                options: [
+                    "Exporting",
+                    "Licensing",
+                    "Contractual entry mode",
+                    "Wholly owned subsidiary"
+                ],
+                correct: 2,
+                difficulty: "hard"
+            },
+            {
+                question: "Preferential tariff means:",
+                options: [
+                    "High tariff for all",
+                    "Lower tariff for certain countries",
+                    "No tariff at all",
+                    "Variable tariff daily"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function startQuiz() {
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'block';
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            answered = false;
+            const question = questions[currentQuestion];
+            
+            document.getElementById('questionNumber').textContent = `Question ${currentQuestion + 1} of 30`;
+            document.getElementById('questionText').textContent = question.question;
+            
+            const badge = document.getElementById('difficultyBadge');
+            badge.textContent = question.difficulty.toUpperCase();
+            badge.className = 'difficulty-badge ' + question.difficulty;
+            
+            const progress = ((currentQuestion + 1) / 30) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.innerHTML = `<span>${option}</span><span class="icon"></span>`;
+                optionDiv.onclick = () => selectOption(index, optionDiv);
+                optionsContainer.appendChild(optionDiv);
+            });
+        }
+
+        function selectOption(selectedIndex, selectedElement) {
+            if (answered) return;
+            
+            answered = true;
+            const question = questions[currentQuestion];
+            const allOptions = document.querySelectorAll('.option');
+            
+            allOptions.forEach((option, index) => {
+                option.classList.add('disabled');
+                if (index === question.correct) {
+                    option.classList.add('correct');
+                    option.querySelector('.icon').textContent = '✓';
+                }
+            });
+            
+            if (selectedIndex === question.correct) {
+                score++;
+            } else {
+                selectedElement.classList.add('wrong');
+                selectedElement.querySelector('.icon').textContent = '✗';
+            }
+            
+            // Show Next button
+            document.getElementById('nextButton').classList.add('show');
+        }
+
+        function nextQuestion() {
+            document.getElementById('nextButton').classList.remove('show');
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultScreen').style.display = 'block';
+            
+            document.getElementById('finalScore').textContent = `${score}/30`;
+            
+            let message = '';
+            const percentage = (score / 30) * 100;
+            
+            if (percentage >= 90) {
+                message = 'Outstanding! You have excellent knowledge of International Business!';
+            } else if (percentage >= 75) {
+                message = 'Great job! You have good understanding of global trade!';
+            } else if (percentage >= 60) {
+                message = 'Good effort! Keep learning about international business!';
+            } else {
+                message = 'Keep practicing! You can do better!';
+            }
+            
+            document.getElementById('scoreDetails').textContent = `You got ${score} questions correct! ${message}`;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            document.getElementById('resultScreen').style.display = 'none';
+            document.getElementById('welcomeScreen').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

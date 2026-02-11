@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Organization Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header-icon {
+            font-size: 1.2em;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .welcome-screen {
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .welcome-screen h2 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+        }
+
+        .quiz-structure {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        .quiz-structure h3 {
+            font-size: 1.5em;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .structure-item {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border-left: 5px solid;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+
+        .structure-item:hover {
+            transform: translateX(5px);
+        }
+
+        .structure-item.easy {
+            border-color: #4ade80;
+            color: #4ade80;
+        }
+
+        .structure-item.medium {
+            border-color: #fbbf24;
+            color: #fbbf24;
+        }
+
+        .structure-item.hard {
+            border-color: #f87171;
+            color: #f87171;
+        }
+
+        .start-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-weight: 600;
+        }
+
+        .start-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .quiz-screen {
+            display: none;
+            padding: 40px;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .question-number {
+            color: #667eea;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .difficulty-badge {
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .difficulty-badge.easy {
+            background: #4ade80;
+            color: white;
+        }
+
+        .difficulty-badge.medium {
+            background: #fbbf24;
+            color: white;
+        }
+
+        .difficulty-badge.hard {
+            background: #f87171;
+            color: white;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+        }
+
+        .question-text {
+            font-size: 1.4em;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e5e7eb;
+            padding: 20px 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1em;
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .option.correct {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            border-color: #16a34a;
+            color: white;
+            animation: correctPulse 0.5s ease;
+            box-shadow: 0 5px 20px rgba(34, 197, 94, 0.4);
+        }
+
+        .option.wrong {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            border-color: #dc2626;
+            color: white;
+            animation: wrongShake 0.5s ease;
+            box-shadow: 0 5px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .icon {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        @keyframes wrongShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .result-screen {
+            display: none;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .result-screen h2 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+
+        .score {
+            font-size: 4em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .score-details {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .restart-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-weight: 600;
+        }
+
+        .restart-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .next-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-weight: 600;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .next-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .next-button.show {
+            display: inline-block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .welcome-screen h2 {
+                font-size: 1.8em;
+            }
+            
+            .question-text {
+                font-size: 1.2em;
+            }
+        }
+        .return-index-btn {
+            display: inline-block;
+            margin-top: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .return-index-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+        }
+
+        .return-index-btn {
+            display: inline-block;
+            margin-top: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .return-index-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><span class="header-icon">📊</span> Business Organization Quiz</h1>
+            <p>Test Your Knowledge on Social Responsibility & Business Ethics</p>
+        </div>
+
+        <div class="welcome-screen" id="welcomeScreen">
+            <h2>Welcome to the Quiz!</h2>
+            <div class="quiz-structure">
+                <h3>Quiz Structure:</h3>
+                <div class="structure-item easy">
+                    <span>✓</span>
+                    <span>Questions 1-7: Easy</span>
+                </div>
+                <div class="structure-item medium">
+                    <span>⚡</span>
+                    <span>Questions 8-17: Medium</span>
+                </div>
+                <div class="structure-item hard">
+                    <span>🔥</span>
+                    <span>Questions 18-30: Hard</span>
+                </div>
+            </div>
+            <button class="start-button" onclick="startQuiz()">Start Quiz</button>
+        </div>
+
+        <div class="quiz-screen" id="quizScreen">
+            <div class="quiz-header">
+                <div class="question-number" id="questionNumber">Question 1 of 30</div>
+                <div class="difficulty-badge" id="difficultyBadge">EASY</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 3.33%"></div>
+            </div>
+            <div class="question-text" id="questionText"></div>
+            <div class="options" id="optionsContainer"></div>
+            <button class="next-button" id="nextButton" onclick="nextQuestion()">Next Question →</button>
+        </div>
+
+        <div class="result-screen" id="resultScreen">
+            <h2>Quiz Completed! 🎉</h2>
+            <div class="score" id="finalScore">0/30</div>
+            <div class="score-details" id="scoreDetails">You got 0 questions correct!</div>
+            <button class="restart-button" onclick="restartQuiz()">Restart Quiz</button>
+            <a href="index.html" class="return-index-btn">🏠 Return to Index</a>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            // EASY (1-7)
+            {
+                question: "What is business primarily concerned with?",
+                options: [
+                    "Production of goods only",
+                    "Production and exchange of goods and services for profit",
+                    "Social welfare activities",
+                    "Government administration"
+                ],
+                correct: 1,
+                difficulty: "easy"
+            },
+            {
+                question: "Social responsibility of business means:",
+                options: [
+                    "Responsibility towards profit only",
+                    "Responsibility towards owners only",
+                    "Responsibility towards society and all stakeholders",
+                    "Responsibility towards government only"
+                ],
+                correct: 2,
+                difficulty: "easy"
+            },
+            {
+                question: "Which of the following is a business ethic?",
+                options: [
+                    "Honesty and integrity",
+                    "Deception",
+                    "Exploitation",
+                    "Tax evasion"
+                ],
+                correct: 0,
+                difficulty: "easy"
+            },
+            {
+                question: "Business ethics refers to:",
+                options: [
+                    "Legal requirements only",
+                    "Moral principles governing business conduct",
+                    "Maximum profit strategies",
+                    "Tax planning"
+                ],
+                correct: 1,
+                difficulty: "easy"
+            },
+            {
+                question: "Who are the stakeholders of a business?",
+                options: [
+                    "Shareholders only",
+                    "Employees only",
+                    "All parties affected by business activities",
+                    "Government only"
+                ],
+                correct: 2,
+                difficulty: "easy"
+            },
+            {
+                question: "Environmental protection is a social responsibility towards:",
+                options: [
+                    "Shareholders",
+                    "Society and future generations",
+                    "Competitors",
+                    "Suppliers"
+                ],
+                correct: 1,
+                difficulty: "easy"
+            },
+            {
+                question: "Fair trade practices are an example of:",
+                options: [
+                    "Business ethics",
+                    "Tax evasion",
+                    "Profit maximization",
+                    "Market monopoly"
+                ],
+                correct: 0,
+                difficulty: "easy"
+            },
+            // MEDIUM (8-17)
+            {
+                question: "According to the economic responsibility argument, businesses should focus on:",
+                options: [
+                    "Social welfare exclusively",
+                    "Profit maximization within legal framework",
+                    "Political activities",
+                    "Charity work only"
+                ],
+                correct: 1,
+                difficulty: "medium"
+            },
+            {
+                question: "CSR stands for:",
+                options: [
+                    "Corporate Social Responsibility",
+                    "Customer Service Relations",
+                    "Company Sales Report",
+                    "Central Social Register"
+                ],
+                correct: 0,
+                difficulty: "medium"
+            },
+            {
+                question: "Which is NOT an element of social responsibility of business?",
+                options: [
+                    "Responsibility towards shareholders",
+                    "Responsibility towards employees",
+                    "Responsibility towards monopolistic practices",
+                    "Responsibility towards consumers"
+                ],
+                correct: 2,
+                difficulty: "medium"
+            },
+            {
+                question: "Business ethics help in:",
+                options: [
+                    "Building reputation and trust",
+                    "Avoiding legal obligations",
+                    "Reducing quality standards",
+                    "Increasing market monopoly"
+                ],
+                correct: 0,
+                difficulty: "medium"
+            },
+            {
+                question: "Providing fair wages to employees is an example of responsibility towards:",
+                options: [
+                    "Shareholders",
+                    "Employees",
+                    "Government",
+                    "Competitors"
+                ],
+                correct: 1,
+                difficulty: "medium"
+            },
+            {
+                question: "Consumer protection is a responsibility towards:",
+                options: [
+                    "Suppliers",
+                    "Employees",
+                    "Customers",
+                    "Creditors"
+                ],
+                correct: 2,
+                difficulty: "medium"
+            },
+            {
+                question: "Avoiding misleading advertisements is an example of:",
+                options: [
+                    "Marketing strategy",
+                    "Ethical business practice",
+                    "Tax planning",
+                    "Cost reduction"
+                ],
+                correct: 1,
+                difficulty: "medium"
+            },
+            {
+                question: "Business should avoid polluting the environment. This is a responsibility towards:",
+                options: [
+                    "Shareholders only",
+                    "Employees only",
+                    "Society and environment",
+                    "Competitors"
+                ],
+                correct: 2,
+                difficulty: "medium"
+            },
+            {
+                question: "Paying taxes regularly is a responsibility towards:",
+                options: [
+                    "Shareholders",
+                    "Customers",
+                    "Government",
+                    "Suppliers"
+                ],
+                correct: 2,
+                difficulty: "medium"
+            },
+            {
+                question: "Which of the following promotes business ethics?",
+                options: [
+                    "Code of conduct",
+                    "Tax evasion",
+                    "Unfair competition",
+                    "Monopolistic practices"
+                ],
+                correct: 0,
+                difficulty: "medium"
+            },
+            // HARD (18-30)
+            {
+                question: "The concept of 'trusteeship' in business ethics was promoted by:",
+                options: [
+                    "Adam Smith",
+                    "Mahatma Gandhi",
+                    "Karl Marx",
+                    "Henry Fayol"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            },
+            {
+                question: "Which theory argues that businesses should only focus on profit maximization?",
+                options: [
+                    "Stakeholder theory",
+                    "Friedman's theory",
+                    "Trusteeship theory",
+                    "Social contract theory"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            },
+            {
+                question: "ISO 26000 provides guidance on:",
+                options: [
+                    "Quality management",
+                    "Environmental management",
+                    "Social responsibility",
+                    "Financial accounting"
+                ],
+                correct: 2,
+                difficulty: "hard"
+            },
+            {
+                question: "The triple bottom line approach includes:",
+                options: [
+                    "Profit, people, planet",
+                    "Profit, price, promotion",
+                    "Production, packaging, pricing",
+                    "Planning, processing, production"
+                ],
+                correct: 0,
+                difficulty: "hard"
+            },
+            {
+                question: "Corporate governance primarily deals with:",
+                options: [
+                    "Government policies",
+                    "Direction and control of companies",
+                    "Marketing strategies",
+                    "Production processes"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            },
+            {
+                question: "Insider trading is considered:",
+                options: [
+                    "Ethical practice",
+                    "Legal in all cases",
+                    "Unethical and illegal",
+                    "Beneficial for markets"
+                ],
+                correct: 2,
+                difficulty: "hard"
+            },
+            {
+                question: "Sustainability in business refers to:",
+                options: [
+                    "Short-term profit maximization",
+                    "Meeting present needs without compromising future generations",
+                    "Reducing employee benefits",
+                    "Avoiding taxes"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            },
+            {
+                question: "Which is an argument AGAINST social responsibility of business?",
+                options: [
+                    "Better public image",
+                    "Long-term self-interest",
+                    "Violation of profit maximization objective",
+                    "Better employee relations"
+                ],
+                correct: 2,
+                difficulty: "hard"
+            },
+            {
+                question: "Whistleblowing in business ethics refers to:",
+                options: [
+                    "Marketing strategies",
+                    "Reporting unethical practices",
+                    "Product promotion",
+                    "Cost reduction"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            },
+            {
+                question: "Social audit is:",
+                options: [
+                    "Financial audit",
+                    "Assessment of social responsibility performance",
+                    "Tax audit",
+                    "Quality audit"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            },
+            {
+                question: "The concept of 'enlightened self-interest' suggests that:",
+                options: [
+                    "Businesses should ignore social responsibility",
+                    "Social responsibility leads to long-term profits",
+                    "Only profit matters",
+                    "Ethics reduce profits"
+                ],
+                correct: 1,
+                difficulty: "hard"
+            },
+            {
+                question: "Which is NOT a dimension of corporate social responsibility?",
+                options: [
+                    "Economic responsibility",
+                    "Legal responsibility",
+                    "Ethical responsibility",
+                    "Monopolistic responsibility"
+                ],
+                correct: 3,
+                difficulty: "hard"
+            },
+            {
+                question: "Business ethics contribute to:",
+                options: [
+                    "Sustainable development",
+                    "Market manipulation",
+                    "Tax evasion",
+                    "Unfair competition"
+                ],
+                correct: 0,
+                difficulty: "hard"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function startQuiz() {
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'block';
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            answered = false;
+            const question = questions[currentQuestion];
+            
+            document.getElementById('questionNumber').textContent = `Question ${currentQuestion + 1} of 30`;
+            document.getElementById('questionText').textContent = question.question;
+            
+            const badge = document.getElementById('difficultyBadge');
+            badge.textContent = question.difficulty.toUpperCase();
+            badge.className = 'difficulty-badge ' + question.difficulty;
+            
+            const progress = ((currentQuestion + 1) / 30) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.innerHTML = `<span>${option}</span><span class="icon"></span>`;
+                optionDiv.onclick = () => selectOption(index, optionDiv);
+                optionsContainer.appendChild(optionDiv);
+            });
+        }
+
+        function selectOption(selectedIndex, selectedElement) {
+            if (answered) return;
+            
+            answered = true;
+            const question = questions[currentQuestion];
+            const allOptions = document.querySelectorAll('.option');
+            
+            allOptions.forEach((option, index) => {
+                option.classList.add('disabled');
+                if (index === question.correct) {
+                    option.classList.add('correct');
+                    option.querySelector('.icon').textContent = '✓';
+                }
+            });
+            
+            if (selectedIndex === question.correct) {
+                score++;
+            } else {
+                selectedElement.classList.add('wrong');
+                selectedElement.querySelector('.icon').textContent = '✗';
+            }
+            
+            // Show Next button
+            document.getElementById('nextButton').classList.add('show');
+        }
+
+        function nextQuestion() {
+            document.getElementById('nextButton').classList.remove('show');
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultScreen').style.display = 'block';
+            
+            document.getElementById('finalScore').textContent = `${score}/30`;
+            
+            let message = '';
+            const percentage = (score / 30) * 100;
+            
+            if (percentage >= 90) {
+                message = 'Outstanding! You have excellent knowledge!';
+            } else if (percentage >= 75) {
+                message = 'Great job! You have good understanding!';
+            } else if (percentage >= 60) {
+                message = 'Good effort! Keep learning!';
+            } else {
+                message = 'Keep practicing! You can do better!';
+            }
+            
+            document.getElementById('scoreDetails').textContent = `You got ${score} questions correct! ${message}`;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            document.getElementById('resultScreen').style.display = 'none';
+            document.getElementById('welcomeScreen').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

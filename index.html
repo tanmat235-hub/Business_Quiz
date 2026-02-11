@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Quiz - Home</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1%, transparent 1%);
+            background-size: 50px 50px;
+            animation: backgroundFloat 20s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes backgroundFloat {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d);
+            border-radius: 10px;
+            animation: expandLine 1.5s ease-out;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            font-weight: 300;
+            margin-top: 20px;
+        }
+
+        .header-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes expandLine {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100px;
+            }
+        }
+
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .quiz-card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .quiz-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .quiz-card:nth-child(1) { animation-delay: 0.1s; }
+        .quiz-card:nth-child(2) { animation-delay: 0.2s; }
+        .quiz-card:nth-child(3) { animation-delay: 0.3s; }
+        .quiz-card:nth-child(4) { animation-delay: 0.4s; }
+        .quiz-card:nth-child(5) { animation-delay: 0.5s; }
+        .quiz-card:nth-child(6) { animation-delay: 0.6s; }
+        .quiz-card:nth-child(7) { animation-delay: 0.7s; }
+        .quiz-card:nth-child(8) { animation-delay: 0.8s; }
+        .quiz-card:nth-child(9) { animation-delay: 0.9s; }
+        .quiz-card:nth-child(10) { animation-delay: 1s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .quiz-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .quiz-card:hover::before {
+            left: 100%;
+        }
+
+        .quiz-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .quiz-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            color: #fff;
+            transition: transform 0.3s ease;
+        }
+
+        .quiz-card:hover .quiz-icon {
+            transform: rotate(360deg);
+        }
+
+        .quiz-card-link:nth-child(1) .quiz-icon { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .quiz-card-link:nth-child(2) .quiz-icon { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .quiz-card-link:nth-child(3) .quiz-icon { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+        .quiz-card-link:nth-child(4) .quiz-icon { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+        .quiz-card-link:nth-child(5) .quiz-icon { background: linear-gradient(135deg, #fa709a, #fee140); }
+        .quiz-card-link:nth-child(6) .quiz-icon { background: linear-gradient(135deg, #30cfd0, #330867); }
+        .quiz-card-link:nth-child(7) .quiz-icon { background: linear-gradient(135deg, #a8edea, #fed6e3); }
+        .quiz-card-link:nth-child(8) .quiz-icon { background: linear-gradient(135deg, #ff9a56, #ff6a88); }
+        .quiz-card-link:nth-child(9) .quiz-icon { background: linear-gradient(135deg, #ffecd2, #fcb69f); }
+        .quiz-card-link:nth-child(10) .quiz-icon { background: linear-gradient(135deg, #667eea, #764ba2); }
+
+        .quiz-card h2 {
+            font-size: 1.4rem;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .quiz-card p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .unit-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .start-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            pointer-events: none;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .footer h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .team-members {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .team-member {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .team-member:nth-child(1) { animation-delay: 0s; }
+        .team-member:nth-child(2) { animation-delay: 0.5s; }
+        .team-member:nth-child(3) { animation-delay: 1s; }
+        .team-member:nth-child(4) { animation-delay: 1.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .team-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .team-member:hover .team-avatar {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .team-name {
+            color: #333;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .header-icon {
+                font-size: 3rem;
+            }
+
+            .quiz-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-members {
+                gap: 20px;
+            }
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounceUpDown 2s infinite;
+            z-index: 10;
+            font-size: 2rem;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3));
+        }
+
+        @keyframes bounceUpDown {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, -10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-icon">🧠</div>
+            <h1>BUSINESS QUIZ</h1>
+            <p class="subtitle">Test your knowledge across 10 comprehensive business units</p>
+        </div>
+
+        <div class="quiz-grid">
+            <a href="unit-1_Nature_and_Purpose_of_Business.html" class="quiz-card-link">
+                <div class="quiz-card">
+                    <span class="unit-number">Unit 1</span>
+                    <div class="quiz-icon">💡</div>
+                    <h2>Nature and Purpose of Business</h2>
+                    <p>Explore the fundamental concepts and objectives of business activities</p>
+                    <span class="start-btn">Start Quiz →</span>
+                </div>
+            </a>
+
+            <a href="unit-2_Forms_of_Business_Organisations.html" class="quiz-card-link">
+                <div class="quiz-card">
+                    <span class="unit-number">Unit 2</span>
+                    <div class="quiz-icon">🏢</div>
+                    <h2>Forms of Business Organisations</h2>
+                    <p>Learn about different business structures and organizational forms</p>
+                    <span class="start-btn">Start Quiz →</span>
+                </div>
+            </a>
+
+            <a href="unit-3_Public__Private_and_Global_Enterprises.html" class="quiz-card-link">
+                <div class="quiz-card">
+                    <span class="unit-number">Unit 3</span>
+                    <div class="quiz-icon">🌍</div>
+                    <h2>Public, Private and Global Enterprises</h2>
+                    <p>Understand the differences between public, private, and global business entities</p>
+                    <span class="start-btn">Start Quiz →</span>
+                </div>
+            </a>
+
+            <a href="unit-4_Business_Services.html" class="quiz-card-link">
+                <div class="quiz-card">
+                    <span class="unit-number">Unit 4</span>
+                    <div class="quiz-icon">🤝</div>
+                    <h2>Business Services</h2>
+                    <p>Discover various services that support business operations</p>
+                    <span class="start-btn">Start Quiz →</span>
+                </div>
+            </a>
+
+            <a href="unit-5_Emerging_Modes_of_Business.html" class="quiz-card-link">
+                <div class="quiz-card">
+                    <span class="unit-number">Unit 5</span>
+                    <div class="quiz-icon">🚀</div>
+                    <h2>Emerging Modes of Business</h2>
+                    <p>Explore modern and innovative business models and practices</p>
+                    <span class="start-btn">Start Quiz →</span>
+                </div>
+            </a>
+
+            <a href="unit-6_Social_Responsibility_of_Business_and_Business_Ethics.html" class="quiz-card-link">
+                <div class="quiz-card">
+                    <span class="unit-number">Unit 6</span>
+                    <div class="quiz-icon">❤️</div>
+                    <h2>Social Responsibility & Business Ethics</h2>
+                    <p>Learn about ethical practices and corporate social responsibility</p>
+                    <span class="start-btn">Start Quiz →</span>
+                </div>
+            </a>
+
+            <a href="unit-7_Sources_of_Business_Finance.html" class="quiz-card-link">
+                <div class="quiz-card">
+                    <span class="unit-number">Unit 7</span>
+                    <div class="quiz-icon">💰</div>
+                    <h2>Sources of Business Finance</h2>
+                    <p>Understand different funding options and financial resources</p>
+                    <span class="start-btn">Start Quiz →</span>
+                </div>
+            </a>
+
+            <a href="unit-8_Small_Business.html" class="quiz-card-link">
+                <div class="quiz-card">
+                    <span class="unit-number">Unit 8</span>
+                    <div class="quiz-icon">🏪</div>
+                    <h2>Small Business</h2>
+                    <p>Explore the world of small-scale enterprises and entrepreneurship</p>
+                    <span class="start-btn">Start Quiz →</span>
+                </div>
+            </a>
+
+            <a href="unit-9_Internal_Trade.html" class="quiz-card-link">
+                <div class="quiz-card">
+                    <span class="unit-number">Unit 9</span>
+                    <div class="quiz-icon">🛒</div>
+                    <h2>Internal Trade</h2>
+                    <p>Study domestic trade practices and distribution channels</p>
+                    <span class="start-btn">Start Quiz →</span>
+                </div>
+            </a>
+
+            <a href="unit-10_International_Business.html" class="quiz-card-link">
+                <div class="quiz-card">
+                    <span class="unit-number">Unit 10</span>
+                    <div class="quiz-icon">✈️</div>
+                    <h2>International Business</h2>
+                    <p>Master the concepts of global trade and international commerce</p>
+                    <span class="start-btn">Start Quiz →</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="footer">
+            <h3>👥 Made By</h3>
+            <div class="team-members">
+                <div class="team-member">
+                    <div class="team-avatar">T</div>
+                    <span class="team-name">Tanmay</span>
+                </div>
+                <div class="team-member">
+                    <div class="team-avatar">B</div>
+                    <span class="team-name">Brajesh</span>
+                </div>
+                <div class="team-member">
+                    <div class="team-avatar">D</div>
+                    <span class="team-name">Daksh</span>
+                </div>
+                <div class="team-member">
+                    <div class="team-avatar">V</div>
+                    <span class="team-name">Vaibhav</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-indicator">⬇️</div>
+
+    <script>
+        // Hide scroll indicator when user scrolls
+        window.addEventListener('scroll', function() {
+            const scrollIndicator = document.querySelector('.scroll-indicator');
+            if (window.scrollY > 100) {
+                scrollIndicator.style.opacity = '0';
+            } else {
+                scrollIndicator.style.opacity = '1';
+            }
+        });
+    </script>
+</body>
+</html>
